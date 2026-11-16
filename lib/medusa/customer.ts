@@ -1,4 +1,4 @@
-import { sdk } from "./client";
+import { accountSdk as sdk } from "./client";
 import type { HttpTypes } from "@medusajs/types";
 
 export async function registerCustomer(
@@ -7,16 +7,14 @@ export async function registerCustomer(
   firstName: string,
   lastName: string
 ): Promise<HttpTypes.StoreCustomer> {
-  const token = await sdk.auth.register("customer", "emailpass", { email, password });
+  // The proxy keeps the registration token in the session cookie and attaches it
+  // to the next request, so nothing needs to be passed along here.
+  await sdk.auth.register("customer", "emailpass", { email, password });
 
-  const { customer } = await sdk.store.customer.create(
-    { email, first_name: firstName, last_name: lastName },
-    {},
-    { Authorization: `Bearer ${token}` }
-  );
+  const { customer } = await sdk.store.customer.create({ email, first_name: firstName, last_name: lastName });
 
   // Registration token isn't tied to the new customer record yet — log in properly
-  // so the SDK stores a fully authenticated session token.
+  // so the session cookie holds a fully authenticated token.
   await sdk.auth.login("customer", "emailpass", { email, password });
 
   return customer;
@@ -30,7 +28,8 @@ export async function loginCustomer(email: string, password: string): Promise<vo
 }
 
 export async function logoutCustomer(): Promise<void> {
-  await sdk.auth.logout();
+  // The login lives in an httpOnly cookie, so only the server can clear it.
+  await fetch("/api/medusa/auth/session", { method: "DELETE" });
 }
 
 export async function getCurrentCustomer(): Promise<HttpTypes.StoreCustomer | null> {

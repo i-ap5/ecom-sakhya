@@ -1,4 +1,4 @@
-import { sdk } from "./client";
+import { accountSdk as sdk } from "./client";
 import type { HttpTypes } from "@medusajs/types";
 
 const CART_FIELDS =

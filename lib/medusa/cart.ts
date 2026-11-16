@@ -1,4 +1,4 @@
-import { sdk } from "./client";
+import { accountSdk as sdk } from "./client";
 import { getDefaultRegion } from "./region";
 import type { HttpTypes } from "@medusajs/types";
 

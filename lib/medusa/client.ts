@@ -9,13 +9,29 @@ if (!backendUrl || !publishableKey) {
   );
 }
 
-export const sdk = new Medusa({
-  baseUrl: backendUrl.replace(/\/+$/, ""),
+const baseUrl = backendUrl.replace(/\/+$/, "");
+// Neither client keeps a login token in the browser. "nostore" also keeps the SDK
+// from reaching for localStorage, which doesn't exist during server rendering.
+const auth = { type: "jwt", jwtTokenStorageMethod: "nostore" } as const;
+
+// Public catalogue data (products, categories, regions): talks to Medusa directly,
+// from the server or the browser, and never carries a login.
+export const sdk = new Medusa({ baseUrl, publishableKey, auth });
+
+// Anything tied to a shopper (login, account, orders, cart, checkout). In the browser
+// this goes through our own /api/medusa proxy, which keeps the login token in an
+// httpOnly cookie that page scripts cannot read and attaches it to each request.
+export const accountSdk = new Medusa({
+  baseUrl: typeof window === "undefined" ? baseUrl : `${window.location.origin}/api/medusa`,
   publishableKey,
-  auth: {
-    type: "jwt",
-    // The SDK throws if asked for localStorage outside the browser. Server-side
-    // rendering only reads public catalogue data, so it runs without a token.
-    jwtTokenStorageMethod: typeof window === "undefined" ? "nostore" : "local",
-  },
+  auth,
 });
+
+// Logins used to be kept in localStorage; remove any token left over from then.
+if (typeof window !== "undefined") {
+  try {
+    window.localStorage.removeItem("medusa_auth_token");
+  } catch {
+    // storage unavailable (private mode / blocked): nothing to clean up
+  }
+}
