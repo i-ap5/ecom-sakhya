@@ -3,6 +3,8 @@ import { useState } from "react";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
+  // Honeypot: hidden from people, so only bots fill it. The API ignores any sign-up that has it set.
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -14,7 +16,7 @@ export default function Newsletter() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, website }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
@@ -44,6 +46,16 @@ export default function Newsletter() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="flex-1 min-w-0 bg-white border border-gray-200 text-sm px-5 py-3 rounded-full outline-none focus:border-black transition-colors"
+            />
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] w-px h-px opacity-0"
             />
             <button
               type="submit"
