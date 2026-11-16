@@ -6,6 +6,12 @@ const PRODUCT_FIELDS =
   "*variants,*variants.calculated_price,*variants.options,*options,*options.values,*images,*categories,*collection,+material,+metadata," +
   "+variants.inventory_quantity,+variants.manage_inventory,+variants.allow_backorder";
 
+// Just what a product card needs (title, image, price, stock). About a quarter the
+// size of PRODUCT_FIELDS, which matters when a whole listing is sent to the browser.
+export const PRODUCT_CARD_FIELDS =
+  "id,handle,title,thumbnail,created_at,variants.id,*variants.calculated_price," +
+  "variants.inventory_quantity,variants.manage_inventory,variants.allow_backorder";
+
 export async function listProducts(params?: {
   limit?: number;
   offset?: number;
@@ -13,11 +19,12 @@ export async function listProducts(params?: {
   collectionId?: string;
   q?: string;
   order?: string;
+  fields?: string;
 }): Promise<{ products: HttpTypes.StoreProduct[]; count: number }> {
   const region = await getDefaultRegion();
   const { products, count } = await sdk.store.product.list({
     region_id: region.id,
-    fields: PRODUCT_FIELDS,
+    fields: params?.fields ?? PRODUCT_FIELDS,
     limit: params?.limit ?? 20,
     offset: params?.offset ?? 0,
     category_id: params?.categoryId,

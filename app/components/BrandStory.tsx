@@ -1,21 +1,7 @@
-"use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProductImage from "./ProductImage";
-import { listProducts } from "@/lib/medusa/products";
 
-export default function BrandStory() {
-  const [image, setImage] = useState<string | null>(null);
-
-  useEffect(() => {
-    listProducts({ limit: 1, offset: 1 })
-      .then(({ products }) => {
-        const p = products[0];
-        setImage(p?.images?.[1]?.url ?? p?.thumbnail ?? null);
-      })
-      .catch((error) => console.error("Failed to load brand story image", error));
-  }, []);
-
+export default function BrandStory({ image }: { image: string | null }) {
   return (
     <section className="px-6 md:px-16 lg:px-28 max-w-[1440px] mx-auto w-full">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">

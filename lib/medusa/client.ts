@@ -14,6 +14,8 @@ export const sdk = new Medusa({
   publishableKey,
   auth: {
     type: "jwt",
-    jwtTokenStorageMethod: "local",
+    // The SDK throws if asked for localStorage outside the browser. Server-side
+    // rendering only reads public catalogue data, so it runs without a token.
+    jwtTokenStorageMethod: typeof window === "undefined" ? "nostore" : "local",
   },
 });

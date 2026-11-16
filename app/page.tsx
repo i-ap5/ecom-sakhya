@@ -8,24 +8,30 @@ import TrendingNow from "./components/TrendingNow";
 import BrandStory from "./components/BrandStory";
 import Newsletter from "./components/Newsletter";
 import Footer from "./components/Footer";
+import { getHomeData } from "@/lib/medusa/home";
 
-export default function Home() {
+// Built on the server and cached; refreshed in the background at most once a minute.
+export const revalidate = 60;
+
+export default async function Home() {
+  const home = await getHomeData();
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       {/* Spacing lives here (not on sections) so gaps stay even when a section renders nothing */}
       <main className="flex-1 flex flex-col gap-16 md:gap-24 pb-16 md:pb-24">
         <div>
-          <Hero />
+          <Hero heroImage={home.hero.image} cards={home.hero.cards} />
           <TrustBar />
         </div>
-        <ShopByCategory />
+        <ShopByCategory tiles={home.categoryTiles} />
         {/* TextHighlight hidden for now — kept in app/components/TextHighlight.tsx to re-enable later */}
-        <NewCollections />
+        <NewCollections products={home.newArrivals} />
         {/* FeaturedProduct hidden — duplicated the first New Arrivals item; kept in app/components/FeaturedProduct.tsx */}
-        <CampaignBanner />
-        <TrendingNow />
-        <BrandStory />
+        {home.campaign && <CampaignBanner {...home.campaign} />}
+        <TrendingNow products={home.trending.products} viewAllHref={home.trending.href} />
+        <BrandStory image={home.brandStoryImage} />
         <Newsletter />
       </main>
       <Footer />

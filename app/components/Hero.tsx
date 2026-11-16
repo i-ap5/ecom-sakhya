@@ -1,78 +1,8 @@
-"use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProductImage from "./ProductImage";
-import { listCategories, listProducts } from "@/lib/medusa/products";
+import type { HeroCard } from "@/lib/medusa/home";
 
-interface CategoryCard {
-  id: string;
-  name: string;
-  subtitle: string;
-  thumbnail: string | null;
-}
-
-export default function Hero() {
-  const [cards, setCards] = useState<CategoryCard[]>([]);
-  const [heroImage, setHeroImage] = useState<string | null>(null);
-
-  useEffect(() => {
-    listCategories()
-      .then(async (categories) => {
-        const withCounts = await Promise.all(
-          categories.map(async (category) => {
-            const { count } = await listProducts({ categoryId: category.id, limit: 1 });
-            return { ...category, count };
-          })
-        );
-        const stocked = withCounts.filter((category) => category.count > 0).sort((a, b) => b.count - a.count);
-        const kurtaCategory = stocked.find((category) => category.name.toLowerCase().includes("kurta"));
-        const top = kurtaCategory ?? stocked[0];
-        const runnerUp = stocked.find((category) => category.id !== top?.id);
-        if (!top) {
-          setCards([]);
-          return;
-        }
-
-        // Only products that actually have an image can fill a card.
-        const imagesFor = async (categoryId: string, limit: number) => {
-          const { products } = await listProducts({ categoryId, limit });
-          return products.map((p) => p.thumbnail).filter((t): t is string => !!t);
-        };
-
-        const topImages = await imagesFor(top.id, 8);
-        setHeroImage(topImages[3] ?? topImages[0] ?? null);
-        const slots: CategoryCard[] = [
-          {
-            id: top.id,
-            name: top.name,
-            subtitle: top.description || "Shop the collection",
-            thumbnail: topImages[0] ?? null,
-          },
-        ];
-
-        // Prefer a second category so the two cards show different labels.
-        const runnerUpImage = runnerUp ? (await imagesFor(runnerUp.id, 4))[0] : undefined;
-        if (runnerUp && runnerUpImage) {
-          slots.push({
-            id: runnerUp.id,
-            name: runnerUp.name,
-            subtitle: runnerUp.description || "Shop the collection",
-            thumbnail: runnerUpImage,
-          });
-        } else if (topImages[1]) {
-          slots.push({
-            id: top.id,
-            name: "New In",
-            subtitle: "Shop the collection",
-            thumbnail: topImages[1],
-          });
-        }
-
-        setCards(slots);
-      })
-      .catch((error) => console.error("Failed to load hero categories", error));
-  }, []);
-
+export default function Hero({ heroImage, cards }: { heroImage: string | null; cards: HeroCard[] }) {
   const middleCard = cards[0];
   const rightCard = cards[1];
 
@@ -117,6 +47,8 @@ export default function Hero() {
                   src={heroImage}
                   alt="Luxury fashion editorial"
                   fill
+                  preload
+                  sizes="(min-width: 768px) 45vw, 100vw"
                   className="object-cover object-top opacity-50 mix-blend-luminosity"
                 />
               )}
@@ -162,6 +94,7 @@ export default function Hero() {
                 src={middleCard.thumbnail}
                 alt={middleCard.name}
                 fill
+                sizes="(min-width: 768px) 32vw, 50vw"
                 className="object-cover object-top"
               />
             )}
@@ -186,6 +119,7 @@ export default function Hero() {
                 src={rightCard.thumbnail}
                 alt={rightCard.name}
                 fill
+                sizes="(min-width: 768px) 23vw, 50vw"
                 className="object-cover object-top"
               />
             )}

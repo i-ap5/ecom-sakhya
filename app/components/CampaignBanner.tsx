@@ -1,44 +1,15 @@
-"use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProductImage from "./ProductImage";
-import { findCollection, listCategories, listProducts } from "@/lib/medusa/products";
 
-export default function CampaignBanner() {
-  const [images, setImages] = useState<string[]>([]);
-  const [href, setHref] = useState("/shop");
-  const [heading, setHeading] = useState("The Onam Edit");
-
-  useEffect(() => {
-    // Driven by the Medusa collection whose name contains "onam" — rename or swap it in the
-    // admin and the banner follows. Set collection metadata `banner_heading` to override the text.
-    findCollection("onam")
-      .then(async (collection) => {
-        let filter: { collectionId?: string; categoryId?: string } = {};
-        if (collection) {
-          filter = { collectionId: collection.id };
-          setHref(`/shop?collection=${collection.id}`);
-          const metaHeading = (collection.metadata as { banner_heading?: string } | null)?.banner_heading;
-          setHeading(metaHeading || collection.title.trim());
-        } else {
-          const categories = await listCategories();
-          const kurtaCategory = categories.find((category) => category.name.toLowerCase().includes("kurt"));
-          if (kurtaCategory) {
-            filter = { categoryId: kurtaCategory.id };
-            setHref(`/shop?category=${kurtaCategory.id}`);
-          }
-        }
-        const { products } = await listProducts({ ...filter, limit: 12 });
-        // Prefer each product's secondary photos so the banner doesn't repeat the hero thumbnails.
-        const urls = products
-          .flatMap((p) => [...(p.images ?? []).map((img) => img.url), p.thumbnail])
-          .filter((url, i, all): url is string => !!url && all.indexOf(url) === i);
-        const secondary = urls.filter((url) => !products.some((p) => p.thumbnail === url));
-        setImages([...secondary, ...urls].filter((url, i, all) => all.indexOf(url) === i).slice(0, 3));
-      })
-      .catch((error) => console.error("Failed to load campaign images", error));
-  }, []);
-
+export default function CampaignBanner({
+  images,
+  href,
+  heading,
+}: {
+  images: string[];
+  href: string;
+  heading: string;
+}) {
   if (images.length === 0) return null;
 
   return (

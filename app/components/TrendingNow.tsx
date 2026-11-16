@@ -1,28 +1,19 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import type { HttpTypes } from "@medusajs/types";
 import { useCart } from "../context/CartContext";
 import ProductCard from "./ProductCard";
 import SectionHeader from "./SectionHeader";
-import { findCollection, listProducts } from "@/lib/medusa/products";
 
-export default function TrendingNow() {
+export default function TrendingNow({
+  products,
+  viewAllHref,
+}: {
+  products: HttpTypes.StoreProduct[];
+  viewAllHref: string;
+}) {
   const { addToCart, currencyCode } = useCart();
-  const [products, setProducts] = useState<HttpTypes.StoreProduct[]>([]);
-  const [viewAllHref, setViewAllHref] = useState("/shop");
   const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Curated from a Medusa collection named "Trending"; until one exists, fall back to
-    // products beyond the New Arrivals row.
-    findCollection("trending")
-      .then((collection) => {
-        if (collection) setViewAllHref(`/shop?collection=${collection.id}`);
-        return listProducts(collection ? { collectionId: collection.id, limit: 12 } : { limit: 8, offset: 4 });
-      })
-      .then(({ products }) => setProducts(products))
-      .catch((error) => console.error("Failed to load trending products", error));
-  }, []);
 
   if (products.length === 0) return null;
 
