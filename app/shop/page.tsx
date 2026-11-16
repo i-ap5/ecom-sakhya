@@ -46,12 +46,21 @@ async function resolveFilters(sp: SearchParams) {
 export async function generateMetadata({ searchParams }: PageProps<"/shop">): Promise<Metadata> {
   const f = await resolveFilters(await searchParams);
   const name = f.q ? `Search results for ${f.title}` : f.title;
+  // Sort and stock/sale toggles show the same listing, so they share one canonical URL.
+  const canonical = f.unknownFilter
+    ? "/shop"
+    : f.collectionId
+      ? `/shop?collection=${f.collectionId}`
+      : f.categoryId
+        ? `/shop?category=${f.categoryId}`
+        : "/shop";
   return {
     title: `${name} – Label We`,
     description:
       f.title === "Shop all" || f.q
         ? "Shop the full Label We collection."
         : `Shop ${f.title} at Label We.`,
+    alternates: { canonical },
     // Search-result pages are endless variations of the same listing; keep them out of search engines.
     robots: f.q ? { index: false, follow: true } : undefined,
   };

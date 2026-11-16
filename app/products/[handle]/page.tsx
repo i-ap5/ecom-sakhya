@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[handle]
   return {
     title,
     description,
+    alternates: { canonical: `/products/${product.handle}` },
     openGraph: { title, description, type: "website", images: image ? [{ url: image }] : undefined },
     twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
   };

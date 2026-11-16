@@ -6,6 +6,7 @@ import { CartProvider } from "./context/CartContext";
 import { CustomerProvider } from "./context/CustomerContext";
 import CartDrawer from "./components/CartDrawer";
 import Toast from "./components/Toast";
+import { SITE_URL } from "@/lib/site";
 
 // Only the weights the site actually uses (regular → bold). Every weight listed here
 // is preloaded on every page, so add one only when a design needs it; the other
@@ -29,6 +30,8 @@ const tenorSans = Tenor_Sans({
 });
 
 export const metadata: Metadata = {
+  // Lets pages give canonical and social-image URLs as plain paths.
+  metadataBase: new URL(SITE_URL),
   title: "Label We – Timeless Luxury, Redefined",
   description:
     "Fashion website dedicated to showcasing the latest trends and providing inspiration for fashion-conscious individuals.",

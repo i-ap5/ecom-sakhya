@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import TrustBar from "./components/TrustBar";
@@ -12,6 +13,8 @@ import { getHomeData } from "@/lib/medusa/home";
 
 // Built on the server and cached; refreshed in the background at most once a minute.
 export const revalidate = 60;
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const home = await getHomeData();
