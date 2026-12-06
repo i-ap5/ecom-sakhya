@@ -6,7 +6,7 @@ import ProductCard from "./ProductCard";
 import SectionHeader from "./SectionHeader";
 
 export default function TrendingNow({
-  products,
+  products: allProducts,
   viewAllHref,
 }: {
   products: HttpTypes.StoreProduct[];
@@ -14,6 +14,8 @@ export default function TrendingNow({
 }) {
   const { addToCart, currencyCode } = useCart();
   const trackRef = useRef<HTMLDivElement>(null);
+  // Only show products that have a photo, so no blank cards appear.
+  const products = allProducts.filter((product) => product.thumbnail);
 
   if (products.length === 0) return null;
 
