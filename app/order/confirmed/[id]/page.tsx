@@ -26,7 +26,7 @@ export default function OrderConfirmedPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 px-6 md:px-12 py-16 max-w-3xl mx-auto w-full">
-        {order === undefined && <p className="text-center text-sm text-gray-400">Loading…</p>}
+        {order === undefined && <p className="text-center text-sm text-gray-500">Loading…</p>}
 
         {order === null && (
           <div className="text-center space-y-4">
@@ -45,7 +45,7 @@ export default function OrderConfirmedPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
               </div>
-              <h1 className="text-3xl font-semibold mb-2" style={{ fontFamily: "var(--font-nohemi)" }}>
+              <h1 className="text-3xl font-semibold mb-2">
                 Thank you, {order.shipping_address?.first_name}!
               </h1>
               <p className="text-sm text-gray-500">
@@ -63,8 +63,8 @@ export default function OrderConfirmedPage() {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold">{item.product_title ?? item.title}</p>
-                    {item.variant_title && <p className="text-xs text-gray-400">{item.variant_title}</p>}
-                    <p className="text-xs text-gray-400 mt-1">Qty {item.quantity}</p>
+                    {item.variant_title && <p className="text-xs text-gray-500">{item.variant_title}</p>}
+                    <p className="text-xs text-gray-500 mt-1">Qty {item.quantity}</p>
                   </div>
                   <p className="text-sm font-semibold">
                     {formatPrice(item.total ?? item.unit_price * item.quantity, order.currency_code)}

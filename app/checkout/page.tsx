@@ -221,15 +221,15 @@ export default function CheckoutPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 px-6 md:px-12 py-12 max-w-4xl mx-auto w-full">
-        <h1 className="text-3xl font-semibold mb-8" style={{ fontFamily: "var(--font-nohemi)" }}>
+        <h1 className="text-3xl font-semibold mb-8">
           Checkout
         </h1>
 
         {/* Step indicator */}
         <div className="flex gap-6 mb-8 text-xs font-semibold uppercase tracking-wider">
-          <span className={step === "address" ? "text-black" : "text-gray-400"}>1. Address</span>
-          <span className={step === "shipping" ? "text-black" : "text-gray-400"}>2. Shipping</span>
-          <span className={step === "payment" ? "text-black" : "text-gray-400"}>3. Payment</span>
+          <span className={step === "address" ? "text-black" : "text-gray-500"}>1. Address</span>
+          <span className={step === "shipping" ? "text-black" : "text-gray-500"}>2. Shipping</span>
+          <span className={step === "payment" ? "text-black" : "text-gray-500"}>3. Payment</span>
         </div>
 
         {error && (
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
         {step === "shipping" && (
           <div className="space-y-4 max-w-md">
             {shippingOptions.length === 0 ? (
-              <p className="text-sm text-gray-400">No shipping options available for this address.</p>
+              <p className="text-sm text-gray-500">No shipping options available for this address.</p>
             ) : (
               shippingOptions.map((opt) => (
                 <label
@@ -402,7 +402,7 @@ export default function CheckoutPage() {
                   Apply
                 </button>
               </form>
-              {promoError && <p className="text-[11px] text-red-500 mt-1.5">{promoError}</p>}
+              {promoError && <p className="text-xs text-red-500 mt-1.5">{promoError}</p>}
             </div>
 
             <div className="border border-gray-200 rounded-lg p-4 space-y-2 text-sm">
@@ -425,7 +425,7 @@ export default function CheckoutPage() {
                 <span>{formatPrice(cart.total ?? 0, currencyCode)}</span>
               </div>
             </div>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Payments are handled securely by Razorpay — card, UPI, netbanking or
               wallet. Your card details never reach our servers.
             </p>
