@@ -32,20 +32,25 @@ export default function Newsletter() {
 
   return (
     <section className="px-6 md:px-16 lg:px-28 max-w-[1440px] mx-auto w-full">
-      <div className="rounded-md bg-[#f3f1ed] px-6 py-14 md:py-20 text-center">
-        <h2 className="text-2xl md:text-3xl font-medium tracking-tight">Get first look at new drops</h2>
+      <div
+        data-reveal
+        className="on-dark panel-wine-rise rounded-[28px] text-white px-6 py-14 md:py-20 text-center"
+      >
+        <h2 className="font-display font-normal text-3xl md:text-4xl tracking-[-0.015em]">Get first look <span className="text-white/50">at new drops</span></h2>
 
         {status === "success" ? (
-          <p className="text-sm text-emerald-700 font-medium mt-8">You&apos;re subscribed! Watch your inbox.</p>
+          <p className="text-sm text-emerald-300 font-medium mt-8">You&apos;re subscribed! Watch your inbox.</p>
         ) : (
-          <form onSubmit={handleSubmit} className="flex items-center gap-2 max-w-md mx-auto mt-8">
+          // Phones: field above a full-width button, so the field gets the whole width.
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row sm:items-center gap-2 max-w-md mx-auto mt-8">
             <input
               type="email"
               required
+              aria-label="Email address"
               placeholder="Your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 min-w-0 bg-white border border-gray-200 text-sm px-5 py-3 rounded-full outline-none focus:border-black transition-colors"
+              className="w-full sm:flex-1 min-w-0 bg-white/10 border border-white/20 text-sm text-white placeholder:text-white/60 px-5 h-12 rounded-2xl outline-none focus:border-white/70 transition-colors"
             />
             <input
               type="text"
@@ -60,13 +65,13 @@ export default function Newsletter() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="bg-black text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-black/85 transition-colors shrink-0 disabled:opacity-50 cursor-pointer"
+              className="press bg-white text-ink text-sm font-medium px-6 h-12 rounded-2xl hover:bg-white/85 w-full sm:w-auto shrink-0 disabled:opacity-50 cursor-pointer"
             >
               {status === "loading" ? "Sending…" : "Subscribe"}
             </button>
           </form>
         )}
-        {error && <p className="text-sm text-red-600 mt-3">{error}</p>}
+        {error && <p className="text-sm text-red-300 mt-3">{error}</p>}
       </div>
     </section>
   );

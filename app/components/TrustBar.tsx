@@ -31,17 +31,23 @@ const FEATURES = [
 
 export default function TrustBar() {
   return (
-    <section className="px-6 md:px-16 lg:px-28 max-w-[1440px] mx-auto w-full">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-4 py-6 border-b border-gray-100">
+    <section aria-label="Why shop with us" className="px-6 md:px-16 lg:px-28 max-w-[1440px] mx-auto w-full">
+      {/* On phones the icon sits above the text, so each half-width column keeps its titles on one line */}
+      <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 py-7 md:py-8 border-b border-ink/[0.08]">
         {FEATURES.map((feature) => (
-          <div key={feature.title} title={feature.description} className="flex items-center md:justify-center gap-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.3} className="shrink-0 text-gray-800">
-              {feature.icon}
-            </svg>
-            <p className="text-sm text-[#171717]">{feature.title}</p>
-          </div>
+          <li key={feature.title} className="flex flex-col items-start gap-2.5 md:flex-row md:items-center md:gap-3">
+            <span className="shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-xl md:rounded-2xl bg-sand flex items-center justify-center text-ink">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.4} aria-hidden="true">
+                {feature.icon}
+              </svg>
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-medium text-ink whitespace-nowrap">{feature.title}</span>
+              <span className="block text-xs text-gray-600 mt-0.5 leading-snug">{feature.description}</span>
+            </span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

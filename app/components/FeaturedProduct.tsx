@@ -58,7 +58,7 @@ export default function FeaturedProduct() {
             <Link
               key={url}
               href={`/products/${product.handle}`}
-              className="relative aspect-[3/4] rounded-md overflow-hidden bg-[#f3f1ed]"
+              className="relative aspect-[3/4] rounded-md overflow-hidden bg-sand"
             >
               <ProductImage
                 src={url}

@@ -35,7 +35,7 @@ export default function NewsletterToggle({
   };
 
   return (
-    <div className="flex items-center justify-between gap-4 rounded-md bg-[#f3f1ed] px-5 py-4 mb-8">
+    <div className="flex items-center justify-between gap-4 rounded-md bg-sand px-5 py-4 mb-8">
       <div>
         <p className="text-sm font-medium">Email me about new drops</p>
         <p className="text-xs text-gray-500 mt-0.5">

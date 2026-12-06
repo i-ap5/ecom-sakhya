@@ -34,7 +34,7 @@ export default function LoginPage() {
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm">
-          <h1 className="text-2xl font-semibold mb-6 text-center" style={{ fontFamily: "var(--font-nohemi)" }}>
+          <h1 className="text-2xl font-semibold mb-6 text-center">
             Sign In
           </h1>
           {error && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3 mb-4">{error}</p>}

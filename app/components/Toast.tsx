@@ -19,7 +19,7 @@ export default function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed z-[300] bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-md bg-[#171717] text-white text-sm rounded-md shadow-lg px-4 py-3 flex items-start gap-3 animate-[toast-in_200ms_ease-out]"
+      className="fixed z-[300] bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-md bg-ink text-white text-sm rounded-md shadow-lg px-4 py-3 flex items-start gap-3 animate-[toast-in_200ms_ease-out]"
     >
       <p className="flex-1 leading-relaxed">{notice}</p>
       <button

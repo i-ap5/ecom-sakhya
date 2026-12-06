@@ -9,6 +9,7 @@ import TrendingNow from "./components/TrendingNow";
 import BrandStory from "./components/BrandStory";
 import Newsletter from "./components/Newsletter";
 import Footer from "./components/Footer";
+import ScrollReveal from "./components/ScrollReveal";
 import { getHomeData } from "@/lib/medusa/home";
 
 // Built on the server and cached; refreshed in the background at most once a minute.
@@ -25,7 +26,7 @@ export default async function Home() {
       {/* Spacing lives here (not on sections) so gaps stay even when a section renders nothing */}
       <main className="flex-1 flex flex-col gap-16 md:gap-24 pb-16 md:pb-24">
         <div>
-          <Hero heroImage={home.hero.image} cards={home.hero.cards} />
+          <Hero {...home.hero} />
           <TrustBar />
         </div>
         <ShopByCategory tiles={home.categoryTiles} />
@@ -38,6 +39,7 @@ export default async function Home() {
         <Newsletter />
       </main>
       <Footer />
+      <ScrollReveal />
     </div>
   );
 }

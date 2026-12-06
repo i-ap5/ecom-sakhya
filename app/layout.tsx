@@ -6,6 +6,7 @@ import { CartProvider } from "./context/CartContext";
 import { CustomerProvider } from "./context/CustomerContext";
 import CartDrawer from "./components/CartDrawer";
 import Toast from "./components/Toast";
+import MobileTabBar from "./components/MobileTabBar";
 import { SITE_URL } from "@/lib/site";
 
 // Only the weights the site actually uses (regular → bold). Every weight listed here
@@ -32,9 +33,9 @@ const tenorSans = Tenor_Sans({
 export const metadata: Metadata = {
   // Lets pages give canonical and social-image URLs as plain paths.
   metadataBase: new URL(SITE_URL),
-  title: "Label We – Timeless Luxury, Redefined",
+  title: "Label We – Kurtis, kurti sets and western wear for women",
   description:
-    "Fashion website dedicated to showcasing the latest trends and providing inspiration for fashion-conscious individuals.",
+    "Shop kurtis, kurti sets and western wear picked from independent designers. Free shipping over ₹2,000 and 14-day returns.",
 };
 
 export default function RootLayout({
@@ -45,10 +46,15 @@ export default function RootLayout({
       lang="en"
       className={`${nohemi.variable} ${tenorSans.variable}`}
     >
-      <body className="min-h-full bg-white text-[#171717] antialiased">
+      <body className="min-h-full bg-white text-ink antialiased">
         <CustomerProvider>
           <CartProvider>
+            {/* Scroll reveals start hidden and are shown by script; without script, show everything. */}
+            <noscript>
+              <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+            </noscript>
             {children}
+            <MobileTabBar />
             <CartDrawer />
             <Toast />
           </CartProvider>

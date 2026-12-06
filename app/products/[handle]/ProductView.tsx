@@ -171,7 +171,7 @@ export default function ProductView({
                 ))}
               </div>
             )}
-            <div className="relative flex-1 aspect-[3/4] rounded-md overflow-hidden bg-[#f3f1ed]">
+            <div className="relative flex-1 aspect-[3/4] rounded-md overflow-hidden bg-sand">
               {images[selectedImage] && (
                 <ProductImage
                   src={images[selectedImage].url}
@@ -190,7 +190,7 @@ export default function ProductView({
             {collection && (
               <Link
                 href={`/shop?collection=${collection.id}`}
-                className="inline-block text-[11px] uppercase tracking-[0.2em] text-gray-500 hover:text-black transition-colors mb-3"
+                className="inline-block text-xs uppercase tracking-[0.2em] text-gray-500 hover:text-black transition-colors mb-3"
               >
                 {collection.title}
               </Link>
@@ -206,10 +206,10 @@ export default function ProductView({
               <p className="text-xl font-medium">{price != null ? formatPrice(price, currencyCode) : "—"}</p>
               {discountPercent && (
                 <>
-                  <p className="text-sm text-gray-400 line-through">
+                  <p className="text-sm text-gray-500 line-through">
                     {formatPrice(getOriginalAmount(selectedVariant)!, currencyCode)}
                   </p>
-                  <span className="text-xs font-medium text-[#b42318]">-{discountPercent}%</span>
+                  <span className="text-xs font-medium text-sale">-{discountPercent}%</span>
                 </>
               )}
             </div>
@@ -239,7 +239,7 @@ export default function ProductView({
                               selected
                                 ? available
                                   ? "border-black bg-black text-white"
-                                  : "border-black text-gray-400"
+                                  : "border-black text-gray-500"
                                 : available
                                   ? "border-gray-200 text-gray-800 hover:border-black"
                                   : "border-gray-100 text-gray-300 hover:border-gray-300"
@@ -266,12 +266,12 @@ export default function ProductView({
               <p className="flex items-center gap-2 text-sm mt-6">
                 <span
                   aria-hidden
-                  className={`w-2 h-2 rounded-full ${!inStock ? "bg-gray-300" : lowStock ? "bg-[#f79009]" : "bg-[#12b76a]"}`}
+                  className={`w-2 h-2 rounded-full ${!inStock ? "bg-gray-300" : lowStock ? "bg-warn-dot" : "bg-ok"}`}
                 />
                 {!inStock ? (
                   <span className="text-gray-500">Sold out in this option. Try another.</span>
                 ) : lowStock ? (
-                  <span className="text-[#b54708]">Only {stock} left. Order soon.</span>
+                  <span className="text-warn">Only {stock} left. Order soon.</span>
                 ) : (
                   <span className="text-gray-700">In stock</span>
                 )}

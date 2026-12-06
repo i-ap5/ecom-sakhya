@@ -71,7 +71,7 @@ export default function AccountPage() {
     return (
       <div className="min-h-screen flex flex-col">
         <Navbar />
-        <main className="flex-1 flex items-center justify-center text-sm text-gray-400">Loading…</main>
+        <main className="flex-1 flex items-center justify-center text-sm text-gray-500">Loading…</main>
         <Footer />
       </div>
     );
@@ -83,7 +83,7 @@ export default function AccountPage() {
       <main className="flex-1 px-6 md:px-12 py-12 max-w-4xl mx-auto w-full">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-2xl font-semibold" style={{ fontFamily: "var(--font-nohemi)" }}>
+            <h1 className="text-2xl font-semibold">
               Hi, {customer.first_name}
             </h1>
             <p className="text-sm text-gray-500">{customer.email}</p>
@@ -101,13 +101,13 @@ export default function AccountPage() {
         <div className="flex gap-6 border-b border-gray-200 mb-6 text-sm font-semibold uppercase tracking-wider">
           <button
             onClick={() => setTab("orders")}
-            className={`pb-3 ${tab === "orders" ? "border-b-2 border-black text-black" : "text-gray-400"}`}
+            className={`pb-3 ${tab === "orders" ? "border-b-2 border-black text-black" : "text-gray-500"}`}
           >
             Orders
           </button>
           <button
             onClick={() => setTab("addresses")}
-            className={`pb-3 ${tab === "addresses" ? "border-b-2 border-black text-black" : "text-gray-400"}`}
+            className={`pb-3 ${tab === "addresses" ? "border-b-2 border-black text-black" : "text-gray-500"}`}
           >
             Addresses
           </button>
@@ -116,9 +116,9 @@ export default function AccountPage() {
         {tab === "orders" && (
           <div className="space-y-3">
             {ordersLoading ? (
-              <p className="text-sm text-gray-400">Loading orders…</p>
+              <p className="text-sm text-gray-500">Loading orders…</p>
             ) : orders.length === 0 ? (
-              <p className="text-sm text-gray-400">You haven&apos;t placed any orders yet.</p>
+              <p className="text-sm text-gray-500">You haven&apos;t placed any orders yet.</p>
             ) : (
               orders.map((order) => (
                 <Link
@@ -128,7 +128,7 @@ export default function AccountPage() {
                 >
                   <div>
                     <p className="text-sm font-semibold">Order #{order.display_id}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-500">
                       {new Date(order.created_at).toLocaleDateString()}
                     </p>
                   </div>
@@ -165,7 +165,7 @@ export default function AccountPage() {
             )}
 
             <form onSubmit={handleAddAddress} className="space-y-3 max-w-md">
-              <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Add a new address</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-gray-500">Add a new address</p>
               <div className="grid grid-cols-2 gap-3">
                 <input
                   required

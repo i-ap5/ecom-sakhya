@@ -16,7 +16,7 @@ export default function SizeGuideModal() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 underline hover:text-black transition-colors cursor-pointer"
+        className="text-xs font-semibold uppercase tracking-wider text-gray-500 underline hover:text-black transition-colors cursor-pointer"
       >
         Size Guide
       </button>
@@ -26,7 +26,7 @@ export default function SizeGuideModal() {
           <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
           <div className="relative bg-white rounded-2xl p-6 md:p-8 max-w-md w-full">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold" style={{ fontFamily: "var(--font-nohemi)" }}>
+              <h3 className="text-lg font-semibold">
                 Size Guide
               </h3>
               <button
@@ -39,10 +39,10 @@ export default function SizeGuideModal() {
                 </svg>
               </button>
             </div>
-            <p className="text-xs text-gray-400 mb-4">All measurements in centimeters.</p>
+            <p className="text-xs text-gray-500 mb-4">All measurements in centimeters.</p>
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wider text-gray-400 border-b border-gray-100">
+                <tr className="text-left text-xs uppercase tracking-wider text-gray-500 border-b border-gray-100">
                   <th className="py-2">Size</th>
                   <th className="py-2">Bust</th>
                   <th className="py-2">Waist</th>

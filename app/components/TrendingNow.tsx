@@ -27,14 +27,14 @@ export default function TrendingNow({
 
   return (
     <section className="px-6 md:px-16 lg:px-28 max-w-[1440px] mx-auto w-full">
-      <SectionHeader title="Trending now" linkHref={viewAllHref}>
+      <SectionHeader title="Trending" muted="now" linkHref={viewAllHref}>
         <div className="hidden md:flex gap-2">
           {([-1, 1] as const).map((dir) => (
             <button
               key={dir}
               onClick={() => scroll(dir)}
               aria-label={dir === -1 ? "Scroll left" : "Scroll right"}
-              className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-700 hover:border-black hover:text-black transition-colors cursor-pointer"
+              className="glass press w-11 h-11 rounded-2xl flex items-center justify-center text-gray-700 hover:text-black cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d={dir === -1 ? "M15.75 19.5L8.25 12l7.5-7.5" : "M8.25 4.5l7.5 7.5-7.5 7.5"} />
@@ -46,11 +46,13 @@ export default function TrendingNow({
 
       <div
         ref={trackRef}
-        className="flex gap-3 md:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-6 px-6 md:mx-0 md:px-0"
+        data-reveal
+        className="flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-6 px-6 md:mx-0 md:px-0"
       >
         {products.map((p) => (
-          <div key={p.id} className="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-[calc((100%-3*1.25rem)/4)]">
-            <ProductCard product={p} currencyCode={currencyCode} onQuickAdd={addToCart} />
+          <div key={p.id} className="snap-start shrink-0 w-[62%] sm:w-[40%] md:w-[calc((100%-3*1rem)/4)]">
+            {/* This row already swipes sideways, so the cards don't */}
+            <ProductCard product={p} currencyCode={currencyCode} onQuickAdd={addToCart} gallery={false} />
           </div>
         ))}
       </div>

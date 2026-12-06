@@ -26,19 +26,19 @@ export default function AccountOrderDetailPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 px-6 md:px-12 py-12 max-w-3xl mx-auto w-full">
-        <Link href="/account" className="text-xs text-gray-400 hover:text-black uppercase tracking-wider">
+        <Link href="/account" className="text-xs text-gray-500 hover:text-black uppercase tracking-wider">
           ← Back to account
         </Link>
 
-        {order === undefined && <p className="text-sm text-gray-400 mt-6">Loading…</p>}
-        {order === null && <p className="text-sm text-gray-400 mt-6">Order not found.</p>}
+        {order === undefined && <p className="text-sm text-gray-500 mt-6">Loading…</p>}
+        {order === null && <p className="text-sm text-gray-500 mt-6">Order not found.</p>}
 
         {order && (
           <>
-            <h1 className="text-2xl font-semibold mt-4 mb-1" style={{ fontFamily: "var(--font-nohemi)" }}>
+            <h1 className="text-2xl font-semibold mt-4 mb-1">
               Order #{order.display_id}
             </h1>
-            <p className="text-sm text-gray-400 mb-6">{new Date(order.created_at).toLocaleDateString()}</p>
+            <p className="text-sm text-gray-500 mb-6">{new Date(order.created_at).toLocaleDateString()}</p>
 
             <div className="border border-gray-100 rounded-2xl divide-y divide-gray-100">
               {order.items?.map((item) => (
@@ -50,8 +50,8 @@ export default function AccountOrderDetailPage() {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold">{item.product_title ?? item.title}</p>
-                    {item.variant_title && <p className="text-xs text-gray-400">{item.variant_title}</p>}
-                    <p className="text-xs text-gray-400 mt-1">Qty {item.quantity}</p>
+                    {item.variant_title && <p className="text-xs text-gray-500">{item.variant_title}</p>}
+                    <p className="text-xs text-gray-500 mt-1">Qty {item.quantity}</p>
                   </div>
                   <p className="text-sm font-semibold">
                     {formatPrice(item.total ?? item.unit_price * item.quantity, order.currency_code)}
@@ -76,7 +76,7 @@ export default function AccountOrderDetailPage() {
 
             {order.shipping_address && (
               <div className="mt-8 text-sm">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Shipping to</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Shipping to</p>
                 <p>
                   {order.shipping_address.first_name} {order.shipping_address.last_name}
                 </p>

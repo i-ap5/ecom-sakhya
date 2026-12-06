@@ -71,10 +71,10 @@ export default function CartDrawer() {
         {/* Header */}
         <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold tracking-wide uppercase" style={{ fontFamily: "var(--font-nohemi)" }}>
+            <h3 className="text-lg font-bold tracking-wide uppercase">
               Shopping Bag
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">{cartCount} {cartCount === 1 ? "item" : "items"}</p>
+            <p className="text-xs text-gray-500 mt-0.5">{cartCount} {cartCount === 1 ? "item" : "items"}</p>
           </div>
           <button
             onClick={() => setCartOpen(false)}
@@ -103,7 +103,7 @@ export default function CartDrawer() {
                   Spend <span className="font-bold text-black">{formatPrice(remainingForFreeShipping, currencyCode)}</span> more for Free Shipping
                 </span>
               )}
-              <span className="text-gray-400">{Math.round(progressPercent)}%</span>
+              <span className="text-gray-500">{Math.round(progressPercent)}%</span>
             </div>
             <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
               <div
@@ -124,7 +124,7 @@ export default function CartDrawer() {
                 </svg>
               </div>
               <h4 className="text-sm font-semibold text-gray-800">Your bag is empty</h4>
-              <p className="text-xs text-gray-400 max-w-[240px] mt-1 leading-relaxed">
+              <p className="text-xs text-gray-500 max-w-[240px] mt-1 leading-relaxed">
                 Start adding products to your bag to experience our luxury collections.
               </p>
               <button
@@ -176,16 +176,16 @@ export default function CartDrawer() {
                     </div>
                     {/* Variant info */}
                     {item.variant_title && (
-                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-[11px] text-gray-400">
+                      <div className="flex flex-wrap gap-x-3 gap-y-0.5 mt-1 text-xs text-gray-500">
                         <span>Variant: <strong className="text-gray-700">{item.variant_title}</strong></span>
                       </div>
                     )}
                     {overStock ? (
-                      <p className="text-[11px] text-[#b42318] mt-1">
+                      <p className="text-xs text-sale mt-1">
                         {stock === 0 ? "Sold out — please remove" : `Only ${stock} available — reduce quantity`}
                       </p>
                     ) : stock !== null && stock <= LOW_STOCK_THRESHOLD ? (
-                      <p className="text-[11px] text-[#b54708] mt-1">Only {stock} left</p>
+                      <p className="text-xs text-warn mt-1">Only {stock} left</p>
                     ) : null}
                   </div>
 
@@ -194,7 +194,7 @@ export default function CartDrawer() {
                     <div className="flex items-center border border-gray-150 rounded-full h-8 px-1">
                       <button
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                        className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-black rounded-full hover:bg-gray-50 transition-colors"
+                        className="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-black rounded-full hover:bg-gray-50 transition-colors"
                         aria-label="Decrease quantity"
                       >
                         -
@@ -204,7 +204,7 @@ export default function CartDrawer() {
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                         disabled={atMax}
                         title={atMax ? "No more in stock" : undefined}
-                        className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-black rounded-full hover:bg-gray-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gray-400"
+                        className="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-black rounded-full hover:bg-gray-50 transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gray-400"
                         aria-label="Increase quantity"
                       >
                         +
@@ -217,7 +217,7 @@ export default function CartDrawer() {
                         {formatPrice(item.total ?? item.unit_price * item.quantity, currencyCode)}
                       </p>
                       {item.quantity > 1 && (
-                        <p className="text-[10px] text-gray-400">
+                        <p className="text-[11px] text-gray-500">
                           {formatPrice(item.unit_price, currencyCode)} each
                         </p>
                       )}
@@ -272,7 +272,7 @@ export default function CartDrawer() {
                   Apply
                 </button>
               </form>
-              {promoError && <p className="text-[11px] text-red-500 mt-1.5">{promoError}</p>}
+              {promoError && <p className="text-xs text-red-500 mt-1.5">{promoError}</p>}
             </div>
 
             <div className="space-y-2">
@@ -286,11 +286,11 @@ export default function CartDrawer() {
                   <span className="font-semibold">-{formatPrice(cart.discount_total, currencyCode)}</span>
                 </div>
               )}
-              <p className="text-[11px] text-gray-400">Shipping and taxes calculated at checkout.</p>
+              <p className="text-xs text-gray-500">Shipping and taxes calculated at checkout.</p>
             </div>
 
             {hasStockIssue && (
-              <p className="text-xs text-[#b42318]">Some items are no longer available in that quantity. Update your bag to continue.</p>
+              <p className="text-xs text-sale">Some items are no longer available in that quantity. Update your bag to continue.</p>
             )}
             <Link
               href="/checkout"
@@ -307,7 +307,7 @@ export default function CartDrawer() {
                   ? "bg-gray-100 text-gray-500 cursor-not-allowed"
                   : "bg-black text-white hover:bg-gray-800 active:scale-[0.99] shadow-sm"
               }`}
-              style={{ fontFamily: "var(--font-nohemi)" }}
+             
             >
               Proceed to checkout
             </Link>

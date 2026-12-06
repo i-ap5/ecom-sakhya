@@ -26,8 +26,8 @@ export default function TextHighlight() {
       </svg>
 
       <p
-        className="text-2xl md:text-4xl lg:text-5xl leading-[1.35] text-[#171717] tracking-tight"
-        style={{ fontFamily: "var(--font-nohemi)" }}
+        className="text-2xl md:text-4xl lg:text-5xl leading-[1.35] text-ink tracking-tight"
+       
       >
         <span className="font-light">Elevate your </span>
         <span className="font-semibold text-black">fashion game</span>

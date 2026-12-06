@@ -1,35 +1,233 @@
 @import "tailwindcss";
 
-body {
-  font-family: var(--font-nohemi), Arial, sans-serif;
-  background: #ffffff;
-  color: #171717;
+/* Design tokens. Use these names in components (bg-sand, text-ink, text-sale…)
+   instead of raw hex values, so a palette change happens here only. */
+@theme {
+  --color-ink: #171717; /* text, primary buttons */
+  --color-ink-deep: #1c1815; /* warm black behind imagery */
+  --color-sand: #f3f1ed; /* soft surface: image placeholders, panels */
+  --color-sand-deep: #eae6df;
+  --color-sale: #b42318; /* discounts, errors */
+  --color-warn: #b54708; /* low-stock text */
+  --color-warn-dot: #f79009;
+  --color-ok: #12b76a; /* in-stock dot */
+  --color-wine: #6e1423; /* deep wine red: the accent, and the base of the dark panels */
+
+  --font-sans: var(--font-nohemi), Arial, sans-serif;
+  --font-logo: var(--font-tenor), sans-serif;
+  /* Large headings: the same family as the body, set big and light. */
+  --font-display: var(--font-nohemi), Arial, sans-serif;
+
+  /* The one easing curve for entrances and hovers: fast start, long soft landing. */
+  --ease-butter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+body {
+  font-family: var(--font-sans);
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Headings inherit the body font; add `font-display` for the large ones.
+   (No font-family here: an unlayered rule would override that utility.) */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-nohemi), Arial, sans-serif;
+  text-wrap: balance;
+}
+
+/* One visible keyboard-focus style for every control. Unlayered on purpose so it
+   wins over `outline-none` utilities scattered in older markup. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* On the dark panels and the tab bar the focus ring has to be light to be seen. */
+.on-dark :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* iOS zooms the page when a focused field's text is under 16px. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .font-tenor { font-family: var(--font-tenor), sans-serif; }
-
-.clip-hero-left {
-  clip-path: url(#clip-hero-left-path);
-}
-
-.clip-hero-middle {
-  clip-path: url(#clip-hero-middle-path);
-}
-
-.clip-hero-right {
-  clip-path: url(#clip-hero-right-path);
-}
-
 
 .no-scrollbar {
   scrollbar-width: none;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────────
+   Scroll reveals: add `data-reveal` to an element and <ScrollReveal /> marks it
+   `.is-in` when it scrolls into view. Stagger siblings with `--reveal-delay`. */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 900ms var(--ease-butter) var(--reveal-delay, 0ms),
+    transform 1100ms var(--ease-butter) var(--reveal-delay, 0ms);
+}
+[data-reveal="fade"] {
+  transform: none;
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* In the components layer so Tailwind utilities (hover:bg-ink, border-x-0…) can override them. */
+@layer components {
+  /* ── Glass ───────────────────────────────────────────────────────────────
+     Frosted surfaces: blurred backdrop, a hairline border and a faint inner
+     highlight along the top edge. `.glass` sits on light areas, `.glass-dark`
+     on photos. Only for small controls and bars: anything that holds a list of
+     text (menus, sheets) is solid white, or the page behind bleeds into the words. */
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid rgb(23 23 23 / 0.07);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  }
+  .glass-dark {
+    background: rgb(28 24 21 / 0.32);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  /* Dark panels: warm black with wine light coming from one edge. Plain gradients,
+     no blur filter, so they stay smooth and cost nothing to paint. */
+  .panel-wine {
+    background:
+      radial-gradient(120% 95% at 100% 115%, #8a1d31 0%, transparent 62%),
+      var(--color-ink-deep);
+  }
+  .panel-wine-rise {
+    background:
+      radial-gradient(60% 85% at 50% 125%, #8a1d31 0%, transparent 70%),
+      var(--color-ink-deep);
+  }
+
+  /* Native-app press feedback: the control dips slightly under the finger. */
+  .press {
+    transition: transform 350ms var(--ease-butter), background-color 250ms, color 250ms, border-color 250ms, opacity 250ms;
+  }
+  .press:active {
+    transform: scale(0.96);
+    transition-duration: 90ms;
+  }
+}
+
+/* Underline that draws in from the left on hover. */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  padding-bottom: 3px;
+  transition: background-size 500ms var(--ease-butter);
+}
+.link-sweep:hover,
+.link-sweep:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Hero entrance (plays once on load, no JavaScript). */
+.hero-word {
+  display: block;
+  animation: hero-word-rise 1100ms var(--ease-butter) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-fade {
+  animation: hero-fade-up 1000ms var(--ease-butter) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-card {
+  animation: hero-card-in 1200ms var(--ease-butter) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-card img {
+  animation: hero-image-settle 2000ms var(--ease-butter) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes hero-word-rise {
+  from { transform: translate3d(0, 110%, 0); }
+  to { transform: none; }
+}
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-card-in {
+  from { opacity: 0; transform: translate3d(0, 36px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-image-settle {
+  from { transform: scale(1.14); }
+  to { transform: none; }
+}
+
+/* The hero photo drifts slower than the page as it scrolls away. Browsers without
+   scroll-driven animations simply show it still. */
+@supports (animation-timeline: scroll()) {
+  .hero-drift {
+    animation: hero-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes hero-drift {
+    to { transform: translate3d(0, 9%, 0); }
+  }
+}
+
+@keyframes badge-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes sheet-up {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-drift {
+    animation: none;
+  }
 }
 
 @keyframes toast-in {

@@ -1,147 +1,159 @@
 import Link from "next/link";
 import ProductImage from "./ProductImage";
+import { buttonClasses } from "./ui/Button";
 import type { HeroCard } from "@/lib/medusa/home";
 
-export default function Hero({ heroImage, cards }: { heroImage: string | null; cards: HeroCard[] }) {
-  const middleCard = cards[0];
-  const rightCard = cards[1];
+const ARROW = (
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+  </svg>
+);
+
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+const CARD = "hero-card group relative overflow-hidden rounded-[28px]";
+const IMAGE = "object-cover object-top transition-[scale] duration-[1400ms] ease-[var(--ease-butter)]";
+// Darker than plain glass-dark: the product photos are shot on light backdrops.
+const LABEL = "glass-dark bg-[rgb(28_24_21/0.58)] absolute rounded-xl px-3.5 py-2 text-sm md:text-base font-medium text-white capitalize";
+
+// The cut-outs in the cards are white boxes laid over a corner, with a small curved
+// piece on each side so the photo's edge sweeps round them. Everything is drawn with
+// one 28px radius, so the corners match at every screen size. The card corner under a
+// cut-out is left square: rounding it there leaves a faint arc showing through the white.
+// The white boxes also carry a 1px white ring: on high-density phones their edges land
+// on fractional pixels, and without it a faint seam of photo shows round them.
+const CUTOUT_RING = "shadow-[0_0_0_1px_#fff]";
+const WHITE_CORNER ={ bl: "100% 0", br: "0 0", tl: "100% 100%", tr: "0 100%" };
+
+function Curve({ white, className }: { white: keyof typeof WHITE_CORNER; className: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`absolute w-7 h-7 pointer-events-none ${className}`}
+      style={{ background: `radial-gradient(circle at ${WHITE_CORNER[white]}, transparent 27.5px, #fff 28px)` }}
+    />
+  );
+}
+
+export default function Hero({
+  image,
+  label,
+  href,
+  cards,
+}: {
+  image: string | null;
+  // Name and link of the collection the big card promotes.
+  label: string;
+  href: string;
+  cards: HeroCard[];
+}) {
+  const [middle, right] = cards;
+  const year = `'${String(new Date().getFullYear()).slice(2)}`;
+  const categoryHref = (card?: HeroCard) => card?.href ?? (card ? `/shop?category=${card.id}` : "/shop");
 
   return (
-    <>
-      {/* SVG Clip Path definitions for custom layouts */}
-      <svg
-        style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <clipPath id="clip-hero-left-path" clipPathUnits="objectBoundingBox">
-            <path d="M 0,0.05 C 0,0.02 0.02,0 0.05,0 L 0.95,0 C 0.98,0 1,0.02 1,0.05 L 1,0.95 C 1,0.98 0.98,1 0.95,1 L 0.40,1 C 0.37,1 0.35,0.98 0.35,0.96 L 0.35,0.89 C 0.35,0.87 0.33,0.85 0.30,0.85 L 0.05,0.85 C 0.02,0.85 0,0.83 0,0.80 Z" />
-          </clipPath>
-          <clipPath id="clip-hero-middle-path" clipPathUnits="objectBoundingBox">
-            <path d="M 0,0.05 C 0,0.02 0.02,0 0.05,0 L 0.60,0 C 0.63,0 0.65,0.02 0.65,0.05 L 0.65,0.11 C 0.65,0.13 0.67,0.15 0.70,0.15 L 0.95,0.15 C 0.98,0.15 1,0.17 1,0.20 L 1,0.95 C 1,0.98 0.98,1 0.95,1 L 0.05,1 C 0.02,1 0,0.98 0,0.95 Z" />
-          </clipPath>
-          <clipPath id="clip-hero-right-path" clipPathUnits="objectBoundingBox">
-            <path d="M 0,0.20 C 0,0.17 0.02,0.15 0.05,0.15 L 0.30,0.15 C 0.33,0.15 0.35,0.13 0.35,0.11 L 0.35,0.05 C 0.35,0.02 0.37,0 0.40,0 L 0.95,0 C 0.98,0 1,0.02 1,0.05 L 1,0.95 C 1,0.98 0.98,1 0.95,1 L 0.05,1 C 0.02,1 0,0.98 0,0.95 Z" />
-          </clipPath>
-        </defs>
-      </svg>
-      <section className="px-6 md:px-16 lg:px-28 pt-10 md:pt-14 pb-4 text-center max-w-[1440px] mx-auto w-full">
-        <h1 className="text-3xl md:text-5xl font-medium leading-tight mb-8 md:mb-10 tracking-tight text-[#171717]">
-          Bring Out Your Best
+    <section className="px-6 md:px-16 lg:px-28 pt-8 md:pt-12 max-w-[1440px] mx-auto w-full">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 md:gap-10 mb-7 md:mb-9">
+        <h1
+          aria-label="Bring Out Your Best"
+          className="font-display font-normal text-[2.75rem] md:text-6xl lg:text-7xl leading-[1.04] tracking-[-0.015em] text-ink"
+        >
+          {/* Each half rises out of its own clipped row; the padding keeps descenders visible. */}
+          {[
+            { text: "Bring Out", tone: "" },
+            { text: "Your Best", tone: "text-ink/50" },
+          ].map((part, i) => (
+            <span key={part.text} aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em] mr-[0.24em] last:mr-0">
+              <span className={`hero-word ${part.tone}`} style={delay(i * 120)}>
+                {part.text}
+              </span>
+            </span>
+          ))}
         </h1>
 
-        {/* Asymmetric 3-card grid */}
-        <div
-          className="grid grid-cols-2 md:grid-cols-[5fr_3.5fr_2.5fr] gap-3 relative md:h-[540px]"
-        >
-          {/* Left card wrapper */}
-          <div className="relative w-full h-[300px] md:h-full col-span-2 md:col-span-1">
-            {/* Left dark card (tab cutout at bottom-left) */}
-            <div
-              className="relative w-full h-full bg-[#1c1815] overflow-hidden"
-              style={{ clipPath: "url(#clip-hero-left-path)" }}
-            >
-              {heroImage && (
+        <div className="hero-fade md:max-w-[19rem] md:pb-2" style={delay(380)}>
+          <p className="text-base text-gray-600 leading-relaxed">
+            Kurtis, kurti sets and western wear, picked from independent designers.
+          </p>
+          <Link href="/shop" className="link-sweep inline-block mt-3 text-sm font-medium text-ink">
+            Browse everything
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-3">
+        {/* Big card: the featured collection, with the button sitting in a cut-out corner */}
+        <div className={`${CARD} rounded-bl-none h-[340px] md:h-[560px] ${image ? "bg-sand-deep" : "bg-ink-deep"}`}>
+          <Link href={href} aria-label={`Shop ${label}`} className="absolute inset-0">
+            {/* The photo is taller than the card so its slow downward drift never uncovers the top edge */}
+            {image && (
+              <div className="hero-drift absolute inset-x-0 -top-[10%] h-[110%]">
                 <ProductImage
-                  src={heroImage}
-                  alt="Luxury fashion editorial"
+                  src={image}
+                  alt=""
                   fill
                   preload
                   sizes="(min-width: 768px) 45vw, 100vw"
-                  className="object-cover object-top opacity-50 mix-blend-luminosity"
+                  className={`${IMAGE} group-hover:scale-[1.04]`}
                 />
-              )}
-              {/* Top Text Content */}
-              <div className="absolute top-5 left-5 md:top-8 md:left-8 text-white text-left z-10">
-                <p className="text-lg md:text-2xl font-medium">Onam Collection</p>
               </div>
-            </div>
-
-            {/* Shop now positioned at the bottom-left gap area (outside clipped card) */}
-            <div className="absolute bottom-[10px] left-3 md:bottom-6 md:left-8 z-20">
-              <Link
-                href="/shop"
-                className="group flex items-center gap-1.5 md:gap-3 text-black hover:text-gray-700 transition-colors text-xs md:text-base font-medium"
-              >
-                <span>Shop now</span>
-                <div className="w-6 h-6 md:w-9 md:h-9 rounded-full bg-[#1c1815] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105 flex-shrink-0">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="10"
-                    height="10"
-                    className="md:w-3 md:h-3"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={3}
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-                  </svg>
-                </div>
-              </Link>
-            </div>
-          </div>
-
-          {/* Middle card (step down top-right) */}
-          <Link
-            href={middleCard ? `/shop?category=${middleCard.id}` : "/shop"}
-            className="relative bg-[#eae6df] overflow-hidden h-[250px] md:h-full col-span-1 block"
-            style={{ clipPath: "url(#clip-hero-middle-path)" }}
-          >
-            {middleCard?.thumbnail && (
-              <ProductImage
-                src={middleCard.thumbnail}
-                alt={middleCard.name}
-                fill
-                sizes="(min-width: 768px) 32vw, 50vw"
-                className="object-cover object-top"
-              />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-            {/* Bottom-left White text overlay */}
-            <div className="absolute bottom-5 left-5 md:bottom-8 md:left-8 text-left text-white z-10">
-              <p className="text-lg md:text-2xl font-medium capitalize">
-                {middleCard?.name ?? "Shop"}
-              </p>
-            </div>
+            <p className={`${LABEL} top-4 left-4 md:top-5 md:left-5`}>{label}</p>
           </Link>
 
-          {/* Right card (step down top-left) */}
-          <Link
-            href={rightCard ? `/shop?category=${rightCard.id}` : "/shop"}
-            className="relative bg-[#eae6df] overflow-hidden h-[250px] md:h-full col-span-1 block"
-            style={{ clipPath: "url(#clip-hero-right-path)" }}
-          >
-            {rightCard?.thumbnail && (
-              <ProductImage
-                src={rightCard.thumbnail}
-                alt={rightCard.name}
-                fill
-                sizes="(min-width: 768px) 23vw, 50vw"
-                className="object-cover object-top"
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-            {/* Bottom-left White text overlay */}
-            <div className="absolute bottom-5 left-5 md:bottom-8 md:left-8 text-left text-white z-10">
-              <p className="text-lg md:text-2xl font-medium capitalize">
-                {rightCard?.name ?? "Shop"}
-              </p>
-            </div>
-          </Link>
-
-          {/* Text inside the top dip between Card 2 and Card 3 */}
-          <div
-            className="absolute top-[312px] h-[37px] md:top-4 md:h-auto z-20 flex items-center justify-center select-none pointer-events-none text-black text-xs md:text-base font-medium left-[calc(50%-90px)] md:left-[calc(8.5/11*(100%-24px)+18px-90px)]"
-            style={{ width: "180px" }}
-          >
-            Collection &apos;26
+          <div className={`absolute bottom-0 left-0 z-10 bg-white rounded-tr-[28px] pt-3 pr-3 ${CUTOUT_RING}`}>
+            <Curve white="bl" className="bottom-full left-0" />
+            <Curve white="bl" className="bottom-0 left-full" />
+            <Link href={href} className={buttonClasses({ size: "lg", className: "press group/cta" })}>
+              Shop now
+              <span className="transition-transform duration-500 ease-[var(--ease-butter)] group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5">
+                {ARROW}
+              </span>
+            </Link>
           </div>
         </div>
-      </section>
-    </>
+
+        {/* Two category cards sharing a tab cut out of their top corners */}
+        <div className="relative grid grid-cols-2 md:grid-cols-[3.5fr_2.5fr] gap-3">
+          {[
+            { card: middle, sizes: "(min-width: 768px) 32vw, 50vw", wait: 140 },
+            { card: right, sizes: "(min-width: 768px) 23vw, 50vw", wait: 260 },
+          ].map(({ card, sizes, wait }, i) => (
+            <Link
+              key={i}
+              href={categoryHref(card)}
+              className={`${CARD} ${i === 0 ? "rounded-tr-none" : "rounded-tl-none"} h-[260px] md:h-[560px] bg-sand-deep`}
+              style={delay(wait)}
+            >
+              {card?.thumbnail && (
+                <ProductImage src={card.thumbnail} alt="" fill sizes={sizes} className={`${IMAGE} group-hover:scale-[1.05]`} />
+              )}
+              <p className={`${LABEL} bottom-4 left-4 md:bottom-5 md:left-5 max-w-[calc(100%-2rem)] truncate`}>
+                {card?.name ?? "Shop"}
+              </p>
+
+              {i === 0 ? (
+                <span aria-hidden="true" className={`absolute top-0 right-0 w-[70px] md:w-[104px] h-11 md:h-14 bg-white rounded-bl-[28px] ${CUTOUT_RING}`}>
+                  <Curve white="tr" className="top-0 right-full" />
+                  <Curve white="tr" className="top-full right-0" />
+                </span>
+              ) : (
+                <span aria-hidden="true" className={`absolute top-0 left-0 w-[70px] md:w-[104px] h-11 md:h-14 bg-white rounded-br-[28px] ${CUTOUT_RING}`}>
+                  <Curve white="tl" className="top-0 left-full" />
+                  <Curve white="tl" className="top-full left-0" />
+                </span>
+              )}
+            </Link>
+          ))}
+
+          {/* Sits in the tab, centred on the gap between the two cards */}
+          <p
+            className="hero-fade absolute top-0 h-11 md:h-14 -translate-x-1/2 left-1/2 md:left-[calc(3.5/6*(100%-0.75rem)+0.375rem)] flex items-center whitespace-nowrap text-xs md:text-sm font-medium text-ink pointer-events-none"
+            style={delay(650)}
+          >
+            Collection {year}
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }

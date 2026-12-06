@@ -6,17 +6,20 @@ const PRODUCT_FIELDS =
   "*variants,*variants.calculated_price,*variants.options,*options,*options.values,*images,*categories,*collection,+material,+metadata," +
   "+variants.inventory_quantity,+variants.manage_inventory,+variants.allow_backorder";
 
-// Just what a product card needs (title, image, price, stock). About a quarter the
-// size of PRODUCT_FIELDS, which matters when a whole listing is sent to the browser.
+// Just what a product card needs (title, images, price, stock, and each variant's
+// name for the quick-add size picker). Far smaller than PRODUCT_FIELDS, which matters
+// when a whole listing is sent to the browser.
 export const PRODUCT_CARD_FIELDS =
-  "id,handle,title,thumbnail,created_at,variants.id,*variants.calculated_price," +
-  "variants.inventory_quantity,variants.manage_inventory,variants.allow_backorder";
+  "id,handle,title,thumbnail,created_at,images.url,variants.id,variants.title,*variants.calculated_price," +
+  "variants.inventory_quantity,variants.manage_inventory,variants.allow_backorder," +
+  "options.title,options.values.value";
 
 export async function listProducts(params?: {
   limit?: number;
   offset?: number;
   categoryId?: string;
   collectionId?: string;
+  ids?: string[];
   q?: string;
   order?: string;
   fields?: string;
@@ -29,6 +32,7 @@ export async function listProducts(params?: {
     offset: params?.offset ?? 0,
     category_id: params?.categoryId,
     collection_id: params?.collectionId,
+    id: params?.ids,
     q: params?.q,
     order: params?.order,
   });
@@ -78,6 +82,8 @@ export function formatPrice(amount: number, currencyCode: string): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: currencyCode.toUpperCase(),
+    // ₹1,299 rather than ₹1,299.00; paise still show when a price has them.
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(amount);
 }
@@ -122,6 +128,18 @@ export function getLowStockCount(product: HttpTypes.StoreProduct): number | unde
   if (stocks.length === 0 || stocks.some((s) => s === null)) return undefined;
   const total = (stocks as number[]).reduce((sum, s) => sum + s, 0);
   return total > 0 && total <= LOW_STOCK_THRESHOLD ? total : undefined;
+}
+
+// Sold-out products moved after the buyable ones, keeping each group's order: they are
+// mostly clutter to someone shopping a list, but still worth finding.
+export function soldOutLast(products: HttpTypes.StoreProduct[]): HttpTypes.StoreProduct[] {
+  return [...products.filter((p) => !isProductSoldOut(p)), ...products.filter(isProductSoldOut)];
+}
+
+// Colours offered, from an option titled "Color"/"Colour" (any case).
+export function getColorValues(product: HttpTypes.StoreProduct): string[] {
+  const option = product.options?.find((o) => /^colou?rs?$/i.test(o.title?.trim() ?? ""));
+  return [...new Set((option?.values ?? []).map((v) => v.value.trim()).filter(Boolean))];
 }
 
 export function isOnSale(product: HttpTypes.StoreProduct): boolean {

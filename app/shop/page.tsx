@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 import ShopView from "./ShopView";
 import { SORTS, type Sort } from "./sorts";
 import { getCategories, getCollections, getListingProducts, searchListingProducts } from "@/lib/medusa/catalog";
-import { getCheapestVariant, isOnSale, isProductSoldOut } from "@/lib/medusa/products";
+import { getCheapestVariant, isOnSale, isProductSoldOut, soldOutLast } from "@/lib/medusa/products";
 
 type SearchParams = Awaited<PageProps<"/shop">["searchParams"]>;
 
@@ -81,6 +81,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
   if (f.saleOnly) visible = visible.filter(isOnSale);
   if (f.sort === "price-asc") visible = [...visible].sort((a, b) => priceOf(a) - priceOf(b));
   if (f.sort === "price-desc") visible = [...visible].sort((a, b) => priceOf(b) - priceOf(a));
+  visible = soldOutLast(visible);
 
   return (
     <div className="min-h-screen flex flex-col">

@@ -14,29 +14,41 @@ export default function CampaignBanner({
 
   return (
     <section className="px-6 md:px-16 lg:px-28 max-w-[1440px] mx-auto w-full">
-      <Link href={href} className="group relative block overflow-hidden rounded-md bg-[#1c1815]">
-        <div className={`grid gap-0.5 ${images.length >= 3 ? "grid-cols-2 md:grid-cols-3" : images.length === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
-          {images.map((url, i) => (
-            <div
-              key={url}
-              className={`relative aspect-[3/4] md:aspect-square ${i === 2 ? "hidden md:block" : ""}`}
-            >
+      <Link
+        href={href}
+        data-reveal
+        className="on-dark panel-wine group grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-1.5 rounded-[28px] p-1.5 text-white"
+      >
+        <div className="flex flex-col justify-between gap-10 p-5 md:p-9">
+          <p className="self-start rounded-xl bg-white/10 border border-white/15 px-3 py-1.5 text-xs text-white/80">
+            Featured collection
+          </p>
+          <div>
+            <h2 className="font-display font-normal text-4xl md:text-5xl leading-[1.05] tracking-[-0.015em] capitalize">
+              {heading}
+            </h2>
+            <span className="mt-7 inline-flex items-center gap-2.5 rounded-2xl bg-white pl-5 pr-1.5 h-12 text-sm font-medium text-ink">
+              Shop the collection
+              <span className="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center transition-transform duration-500 ease-[var(--ease-butter)] group-hover:rotate-45">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className={`grid gap-1.5 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+          {images.slice(0, 2).map((url) => (
+            <div key={url} className={`relative ${images.length > 1 ? "aspect-[3/4]" : "aspect-[4/3]"} rounded-[22px] overflow-hidden bg-ink`}>
               <ProductImage
                 src={url}
-                alt={heading}
+                alt=""
                 fill
-                sizes="(min-width: 768px) 33vw, 50vw"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                sizes="(min-width: 768px) 28vw, 50vw"
+                className="object-cover object-top transition-[scale] duration-[1600ms] ease-[var(--ease-butter)] group-hover:scale-[1.04]"
               />
             </div>
           ))}
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 flex flex-col items-center text-center text-white">
-          <h2 className="text-3xl md:text-5xl font-medium tracking-tight capitalize">{heading}</h2>
-          <span className="mt-5 bg-white text-black text-sm font-medium px-7 py-3 rounded-full transition-colors group-hover:bg-white/90">
-            Shop the collection
-          </span>
         </div>
       </Link>
     </section>

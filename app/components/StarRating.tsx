@@ -8,10 +8,10 @@ export default function StarRating({
   size?: "sm" | "md";
 }) {
   const starSize = size === "sm" ? 11 : 14;
-  const textSize = size === "sm" ? "text-[10px]" : "text-xs";
+  const textSize = size === "sm" ? "text-[11px]" : "text-xs";
 
   return (
-    <div className={`flex items-center gap-1 ${textSize} text-gray-400`}>
+    <div className={`flex items-center gap-1 ${textSize} text-gray-500`}>
       <div className="flex items-center gap-0.5 text-amber-400">
         {Array.from({ length: 5 }).map((_, i) => {
           const filled = i + 1 <= Math.round(rating);
